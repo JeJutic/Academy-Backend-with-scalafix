@@ -7,6 +7,10 @@ ThisBuild / scalacOptions ++= Seq(
   "-Werror",
 )
 
+ThisBuild / semanticdbEnabled := true
+ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
+ThisBuild / scalafixOnCompile := true
+
 val catsVersion = "2.9.0"
 val catsEffect3 = "3.4.8"
 val scalatestVersion = "3.2.17"
@@ -127,6 +131,7 @@ lazy val root = (project in file("."))
   )
   .settings(
     Defaults.itSettings,
+    scalafixConfigSettings(IntegrationTest),
     IntegrationTest / fork := true,
   )
   .settings(
