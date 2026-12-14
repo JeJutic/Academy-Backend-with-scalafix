@@ -1,7 +1,6 @@
 package ru.tinkoff.newsaggregator.config.retry
 
-import com.typesafe.config.Config
-import net.ceedubs.ficus.Ficus.toFicusConfig
+import net.ceedubs.ficus.FicusConfig
 import net.ceedubs.ficus.readers.ValueReader
 
 import scala.concurrent.duration.{FiniteDuration, SECONDS}
@@ -9,7 +8,7 @@ import scala.concurrent.duration.{FiniteDuration, SECONDS}
 case class RetryConfiguration(duration: FiniteDuration, amount: Int)
 
 object RetryConfiguration {
-  def load(config: Config): RetryConfiguration =
+  def load(config: FicusConfig): RetryConfiguration =
     config.as[RetryConfiguration]
 
   private implicit val newsClientConfigurationReader: ValueReader[RetryConfiguration] =
