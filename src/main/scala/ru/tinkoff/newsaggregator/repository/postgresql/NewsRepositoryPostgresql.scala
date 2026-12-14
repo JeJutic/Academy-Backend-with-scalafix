@@ -11,14 +11,12 @@ import ru.tinkoff.newsaggregator.repository.NewsRepository
 
 import java.time.ZonedDateTime
 import java.util.UUID
-import scala.language.postfixOps
 
 class NewsRepositoryPostgresql[F[_]: MonadCancelThrow](implicit tr: Transactor[F])
     extends NewsRepository[F] {
 
   private val ctx = new DoobieContext.Postgres(SnakeCase)
   import ctx.{SqlInfixInterpolator => _, _}
-  import doobie.postgres._
   import doobie.postgres.implicits._
 
   override def create(news: News): F[Long] = run {
