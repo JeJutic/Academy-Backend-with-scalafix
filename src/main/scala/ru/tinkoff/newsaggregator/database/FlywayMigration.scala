@@ -7,13 +7,15 @@ import ru.tinkoff.newsaggregator.config.PostgresConfig
 
 object FlywayMigration {
 
-  private def loadFlyway(config: PostgresConfig): Flyway =
-    Flyway
-      .configure()
-      .locations("db.migration")
-      .cleanDisabled(false)
-      .dataSource(config.url, config.user, config.password)
-      .load()
+  private def loadFlyway(config: PostgresConfig): Flyway = config match {
+    case PostgresConfig(url, user, password, _: Int) =>
+      Flyway
+        .configure()
+        .locations("db.migration")
+        .cleanDisabled(false)
+        .dataSource(url, user, password)
+        .load()
+  }
 
   def migrate[F[_]](config: PostgresConfig)(implicit F: Sync[F]): F[Unit] =
     F.delay(loadFlyway(config).migrate()).void

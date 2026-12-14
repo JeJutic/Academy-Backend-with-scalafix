@@ -29,7 +29,7 @@ import tethys.derivation.auto.{jsonReaderMaterializer, jsonWriterMaterializer}
 import java.time.{LocalDate, ZoneId}
 import java.util.UUID
 
-class NewsController[F[_]: Applicative: Monad](
+class NewsController[F[_]: Monad](
     newsService: NewsService[F],
     userService: UserService[F],
 ) extends Controller[F] {
@@ -180,7 +180,7 @@ class NewsController[F[_]: Applicative: Monad](
             .example(resourceNotFoundError),
         ),
       )
-      .serverLogic { _ =>
+      .serverLogic { case () =>
         newsService.list.map { list =>
           if (list.isEmpty) {
             Left(resourceNotFoundError)
@@ -346,7 +346,7 @@ class NewsController[F[_]: Applicative: Monad](
 }
 
 object NewsController {
-  def make[F[_]: Applicative: Monad](
+  def make[F[_]: Monad](
       newsService: NewsService[F],
       userService: UserService[F],
   ): NewsController[F] =

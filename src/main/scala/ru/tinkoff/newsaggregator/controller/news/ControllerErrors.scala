@@ -20,7 +20,7 @@ object ControllerErrors {
       jsonBody[Right[ServerError, ResourceNotFound]]
         .description("Новость не найдена")
         .example(Right(ResourceNotFound("Новости по ключевому слову не были найдены"))),
-    ) { case Right(ResourceNotFound(_)) =>
+    ) { case Right(ResourceNotFound(_: String)) =>
       true
     }
 
@@ -30,7 +30,7 @@ object ControllerErrors {
       jsonBody[Right[ServerError, AuthorizationFail]]
         .description("Проблема аутентификации")
         .example(Right(AuthorizationFail("Неверное имя пользователя или пароль"))),
-    ) { case Right(AuthorizationFail(_)) =>
+    ) { case Right(AuthorizationFail(_: String)) =>
       true
     }
 
@@ -40,7 +40,7 @@ object ControllerErrors {
       jsonBody[Right[ServerError, ResourceNotFound]]
         .description("Новость не найдена")
         .example(Right(ResourceNotFound("Новости в данном диапазоне не были найдены"))),
-    ) { case Right(ResourceNotFound(_)) =>
+    ) { case Right(ResourceNotFound(_: String)) =>
       true
     }
 
@@ -56,7 +56,7 @@ object ControllerErrors {
             ),
           ),
         ),
-    ) { case Right(UserBadRequest(_)) =>
+    ) { case Right(UserBadRequest(_: String)) =>
       true
     }
 
@@ -73,7 +73,7 @@ object ControllerErrors {
             ),
           ),
         ),
-    ) { case Left(ServerError(_)) =>
+    ) { case Left(ServerError(_: String)) =>
       true
     }
 
