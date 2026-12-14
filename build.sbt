@@ -9,8 +9,10 @@ ThisBuild / scalacOptions ++= Seq(
 
 ThisBuild / semanticdbEnabled := true
 ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
-ThisBuild / scalafixDependencies +=
-  "jejutic" %% "injective-scalafix" % "0.1.0-SNAPSHOT"
+ThisBuild / scalafixDependencies ++= Seq(
+  "jejutic" %% "injective-scalafix" % "0.1.0-SNAPSHOT",
+  "jejutic" %% "inlined-spec-scalafix" % "0.1.0-SNAPSHOT",
+)
 ThisBuild / scalafixOnCompile := true
 
 val catsVersion = "2.9.0"
@@ -135,6 +137,7 @@ lazy val root = (project in file("."))
   .settings(
     Defaults.itSettings,
     scalafixConfigSettings(IntegrationTest),
+    Test / scalafixConfig := Some(baseDirectory.value / ".scalafix-test.conf"),
     IntegrationTest / fork := true,
   )
   .settings(
