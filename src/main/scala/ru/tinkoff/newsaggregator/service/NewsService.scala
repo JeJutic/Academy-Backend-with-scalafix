@@ -51,7 +51,7 @@ object NewsService {
       for {
         id <- UUIDGen[F].randomUUID
         news = News.fromCreateNews(id, createNews)
-        _ <- newsRepository.create(news)
+        _: Long <- newsRepository.create(news)
       } yield news.toResponse
 
     override def list: F[List[NewsResponse]] =

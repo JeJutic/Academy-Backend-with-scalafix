@@ -51,7 +51,7 @@ object Main extends IOApp.Simple {
       val userRepo: UserRepository[IO] = new UserRepositoryPostgresql[IO]
 
       for {
-        _ <- FlywayMigration.migrate[IO](conf.database)
+        () <- FlywayMigration.migrate[IO](conf.database)
 
         endpoints <- IO.delay {
           List(
@@ -63,7 +63,7 @@ object Main extends IOApp.Simple {
           .fromServerEndpoints[IO](endpoints, "news-aggregator", "1.0.0")
         routes = Http4sServerInterpreter[IO]().toRoutes(swagger ++ endpoints)
         port <- IO.fromOption(Port.fromInt(conf.http.port))(new Exception("Invalid http port"))
-        _ <- IO.println(s"Go to http://localhost:${conf.http.port}/docs to open SwaggerUI")
+        () <- IO.println(s"Go to http://localhost:${conf.http.port}/docs to open SwaggerUI")
 
         _ <- EmberServerBuilder
           .default[IO]
@@ -71,7 +71,7 @@ object Main extends IOApp.Simple {
           .withPort(port)
           .withHttpApp(Router("/" -> routes).orNotFound)
           .build
-          .useForever
+          .useForever: IO[Nothing]
       } yield ()
     }
   }

@@ -180,7 +180,7 @@ class NewsController[F[_]: Monad](
             .example(resourceNotFoundError),
         ),
       )
-      .serverLogic { _ =>
+      .serverLogic { case () =>
         newsService.list.map { list =>
           if (list.isEmpty) {
             Left(resourceNotFoundError)

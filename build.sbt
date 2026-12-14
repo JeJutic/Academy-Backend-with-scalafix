@@ -125,6 +125,7 @@ lazy val root = (project in file("."))
       "com.dimafeng" %% "testcontainers-scala-postgresql" % testcontainersPostgresqlVersion % IntegrationTest,
     ),
     name := "news-aggregator",
+    addCompilerPlugin("com.olegpy" %% "better-monadic-for" % "0.3.1"),
   )
   .enablePlugins(JavaAppPackaging)
   .configs(IntegrationTest)

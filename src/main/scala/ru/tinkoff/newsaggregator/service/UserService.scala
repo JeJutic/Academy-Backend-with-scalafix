@@ -17,8 +17,8 @@ object UserService {
       usernamePassword.password match {
         case Some(password) =>
           userRepository.isExists(usernamePassword.username, password).map {
-            case Some(true) => true
-            case _          => false
+            case Some(true)         => true
+            case Some(false) | None => false
           }
         case None => Applicative[F].pure(false)
       }

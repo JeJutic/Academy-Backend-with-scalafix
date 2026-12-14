@@ -8,7 +8,7 @@ import ru.tinkoff.newsaggregator.config.PostgresConfig
 object FlywayMigration {
 
   private def loadFlyway(config: PostgresConfig): Flyway = config match {
-    case PostgresConfig(url, user, password, _) =>
+    case PostgresConfig(url, user, password, _: Int) =>
       Flyway
         .configure()
         .locations("db.migration")
