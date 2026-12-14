@@ -9,6 +9,8 @@ ThisBuild / scalacOptions ++= Seq(
 
 ThisBuild / semanticdbEnabled := true
 ThisBuild / semanticdbVersion := scalafixSemanticdb.revision
+ThisBuild / scalafixDependencies +=
+  "jejutic" %% "injective-scalafix" % "0.1.0-SNAPSHOT"
 ThisBuild / scalafixOnCompile := true
 
 val catsVersion = "2.9.0"
